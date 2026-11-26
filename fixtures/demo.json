@@ -1,0 +1,223 @@
+[
+  {
+    "request_id": "volume",
+    "op": "configure",
+    "args": {
+      "blocks": 3,
+      "block_size": 4,
+      "capacity": 3
+    }
+  },
+  {
+    "request_id": "first",
+    "op": "write",
+    "args": {
+      "offset": 1,
+      "data_hex": "4142434445"
+    }
+  },
+  {
+    "request_id": "old-barrier",
+    "op": "capture",
+    "args": {
+      "barrier": "baseline",
+      "start": 1,
+      "end": 6
+    }
+  },
+  {
+    "request_id": "old-zero",
+    "op": "dispatch",
+    "args": {
+      "ticket": "old",
+      "block": 0,
+      "generation": 1,
+      "fence": 1
+    }
+  },
+  {
+    "request_id": "old-one",
+    "op": "dispatch",
+    "args": {
+      "ticket": "tail",
+      "block": 1,
+      "generation": 1,
+      "fence": 1
+    }
+  },
+  {
+    "request_id": "newer",
+    "op": "write",
+    "args": {
+      "offset": 2,
+      "data_hex": "5859",
+      "expect_generation": 1
+    }
+  },
+  {
+    "request_id": "overfull",
+    "op": "write",
+    "args": {
+      "offset": 8,
+      "data_hex": "5a"
+    }
+  },
+  {
+    "request_id": "work-grant",
+    "op": "grant",
+    "args": {
+      "grant": "work",
+      "issuer": "operations",
+      "view": "working",
+      "start": 1,
+      "end": 6
+    }
+  },
+  {
+    "request_id": "pub-grant",
+    "op": "grant",
+    "args": {
+      "grant": "pub",
+      "issuer": "publication",
+      "view": "durable",
+      "start": 1,
+      "end": 6
+    }
+  },
+  {
+    "request_id": "working",
+    "op": "read",
+    "args": {
+      "grant": "work",
+      "read_id": "work-copy",
+      "start": 1,
+      "end": 6
+    }
+  },
+  {
+    "request_id": "before",
+    "op": "read",
+    "args": {
+      "grant": "pub",
+      "read_id": "pub-before",
+      "start": 1,
+      "end": 6
+    }
+  },
+  {
+    "request_id": "new-zero",
+    "op": "dispatch",
+    "args": {
+      "ticket": "new",
+      "block": 0,
+      "generation": 2,
+      "fence": 1
+    }
+  },
+  {
+    "request_id": "new-ack",
+    "op": "receipt",
+    "args": {
+      "ticket": "new",
+      "fence": 1,
+      "disposition": "persisted",
+      "data_hex": "00415859"
+    }
+  },
+  {
+    "request_id": "wait",
+    "op": "settle",
+    "args": {
+      "barrier": "baseline"
+    }
+  },
+  {
+    "request_id": "old-bytes",
+    "op": "receipt",
+    "args": {
+      "ticket": "old",
+      "fence": 1,
+      "disposition": "persisted",
+      "data_hex": "00414243"
+    }
+  },
+  {
+    "request_id": "switch",
+    "op": "rotate",
+    "args": {
+      "fence": 1
+    }
+  },
+  {
+    "request_id": "stale-tail",
+    "op": "receipt",
+    "args": {
+      "ticket": "tail",
+      "fence": 1,
+      "disposition": "persisted",
+      "data_hex": "44450000"
+    }
+  },
+  {
+    "request_id": "fresh-tail",
+    "op": "dispatch",
+    "args": {
+      "ticket": "tail-fresh",
+      "block": 1,
+      "generation": 1,
+      "fence": 2
+    }
+  },
+  {
+    "request_id": "bad-data",
+    "op": "receipt",
+    "args": {
+      "ticket": "tail-fresh",
+      "fence": 2,
+      "disposition": "persisted",
+      "data_hex": "44440000"
+    }
+  },
+  {
+    "request_id": "good-data",
+    "op": "receipt",
+    "args": {
+      "ticket": "tail-fresh",
+      "fence": 2,
+      "disposition": "persisted",
+      "data_hex": "44450000"
+    }
+  },
+  {
+    "request_id": "settled",
+    "op": "settle",
+    "args": {
+      "barrier": "baseline"
+    }
+  },
+  {
+    "request_id": "recovered",
+    "op": "settle",
+    "args": {
+      "barrier": "baseline"
+    }
+  },
+  {
+    "request_id": "published",
+    "op": "read",
+    "args": {
+      "grant": "pub",
+      "read_id": "pub-after",
+      "start": 1,
+      "end": 6
+    }
+  },
+  {
+    "request_id": "room",
+    "op": "write",
+    "args": {
+      "offset": 8,
+      "data_hex": "5a"
+    }
+  }
+]
