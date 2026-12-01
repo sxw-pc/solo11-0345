@@ -54,12 +54,14 @@ def write(db, args):
     require(needed <= volume["capacity"], "dirty_capacity", occupied=occupied, needed=needed,
             capacity=volume["capacity"])
     generation = volume["generation"] + 1
+    replaced = []
     for block, replace, data in changes:
         if replace is not None:
             db.execute("DELETE FROM dirty_slots WHERE block=? AND generation=?", (block, replace))
+            replaced.append([block, replace])
         db.execute("INSERT INTO dirty_slots VALUES (?,?,?)", (block, generation, data))
         db.execute("INSERT INTO heads VALUES (?,?,?) ON CONFLICT(block) DO UPDATE SET "
                    "generation=excluded.generation,data=excluded.data", (block, generation, data))
     db.execute("UPDATE volume SET generation=? WHERE id=1", (generation,))
     return {"status": "write_admitted", "generation": generation, "occupied": needed,
-            "blocks": [block for block, _, _ in changes]}
+            "blocks": [block for block, _, _ in changes], "replaced": sorted(replaced)}
